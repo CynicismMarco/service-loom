@@ -1,0 +1,1 @@
+"""Document digest service."""

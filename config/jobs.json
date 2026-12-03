@@ -1,0 +1,14 @@
+{
+  "jobs": {
+    "python-version": {
+      "description": "打印当前 Python 解释器版本",
+      "command": ["python", "--version"],
+      "timeout_seconds": 10
+    },
+    "print-message": {
+      "description": "回显一个受校验的参数，用于验证参数白名单",
+      "command": ["python", "-c", "import sys; print(sys.argv[1])", "{message}"],
+      "timeout_seconds": 10
+    }
+  }
+}

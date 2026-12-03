@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Test and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local configuration
+.env
+.env.local
+
+# Runtime data
+data/
+logs/
+*.log
+celerybeat-schedule*
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
