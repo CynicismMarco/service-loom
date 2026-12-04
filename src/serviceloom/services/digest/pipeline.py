@@ -69,8 +69,11 @@ class DigestPipeline:
         sent = False
         if recipients and not dry_run and (items or failures):
             subject = f"文档摘要简报 {since:%Y-%m-%d} ~ {until:%Y-%m-%d}"
-            self._notifier.send_html(subject, recipients, html)
-            sent = True
+            try:
+                self._notifier.send_html(subject, recipients, html)
+                sent = True
+            except Exception as exc:  # noqa: BLE001 - 通知器可替换，异常类型不可枚举
+                logger.warning("摘要简报发送失败，结果仍然保留: %s", exc)
 
         return DigestRunResult(
             since=since,

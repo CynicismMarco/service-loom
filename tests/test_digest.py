@@ -124,3 +124,24 @@ def test_pipeline_records_failures_without_stopping():
     assert result.failed == 1
     assert result.failures[0].document_id == "3"
     assert result.sent is True
+
+
+def test_pipeline_survives_notifier_failure():
+    class BrokenNotifier:
+        def send_html(self, subject, recipients, html):
+            raise RuntimeError("smtp unavailable")
+
+    document = make_document("4")
+    repository = FakeRepository([document])
+    pipeline = DigestPipeline(
+        repository,
+        FakeStorage({document.content_key: b"content"}),
+        FakeLLM("# 摘要\n摘要\n\n# 导读\n1. 导读"),
+        BrokenNotifier(),
+    )
+
+    result = pipeline.run(SINCE, UNTIL, ["reader@example.com"])
+
+    assert result.processed == 1
+    assert result.sent is False
+    assert repository.saved["4"] == ("摘要", "1. 导读")
